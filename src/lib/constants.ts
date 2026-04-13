@@ -78,4 +78,15 @@ export const navigation = [
   { name: 'Products', nameKo: '제품', href: '/products' },
   { name: 'Science', nameKo: '과학', href: '/science' },
   { name: 'Transparency', nameKo: '투명성', href: '/transparency' },
+  { name: 'Brand Guide', nameKo: '브랜드 가이드', href: '/brand' },
+]
+
+export const brandGuideNav = [
+  { name: 'Overview', nameKo: '개요', href: '/brand' },
+  { name: 'Colors', nameKo: '컬러 시스템', href: '/brand/colors' },
+  { name: 'Typography', nameKo: '타이포그래피', href: '/brand/typography' },
+  { name: 'Logo', nameKo: '로고 시스템', href: '/brand/logo' },
+  { name: 'Visual Language', nameKo: '비주얼 언어', href: '/brand/visual' },
+  { name: 'Packaging', nameKo: '패키징', href: '/brand/packaging' },
+  { name: 'Voice & Tone', nameKo: '보이스 & 톤', href: '/brand/voice' },
 ]
