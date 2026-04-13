@@ -18,13 +18,13 @@ export default function LogoPage() {
         </p>
       </SectionReveal>
 
-      {/* Logo Preview (Current text-based version) */}
+      {/* Logo Preview */}
       <SectionReveal delay={0.05}>
         <div className="mb-16">
           <h2 className="text-lg font-bold text-charcoal mb-6">현재 워드마크</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Light bg */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-10 flex flex-col items-center justify-center min-h-[200px]">
+            {/* Light bg — Morning Light Tint */}
+            <div className="bg-gradient-to-br from-morning to-white border border-coral/10 rounded-2xl p-10 flex flex-col items-center justify-center min-h-[200px]">
               <div className="flex items-center gap-3">
                 <div className="opacity-40">
                   <SpectraMap width={32} height={32} color="#3B9C94" />
@@ -36,7 +36,7 @@ export default function LogoPage() {
                   Re:Link
                 </span>
               </div>
-              <p className="text-[10px] text-slate mt-4">Light background</p>
+              <p className="text-[10px] text-slate mt-4">Morning light background — default</p>
             </div>
             {/* Dark bg */}
             <div className="bg-charcoal rounded-2xl p-10 flex flex-col items-center justify-center min-h-[200px]">
@@ -57,6 +57,82 @@ export default function LogoPage() {
         </div>
       </SectionReveal>
 
+      {/* Transparency Concept */}
+      <SectionReveal delay={0.07}>
+        <div className="mb-16">
+          <h2 className="text-lg font-bold text-charcoal mb-4">투명성 (Transparency)</h2>
+          <p className="text-xs text-slate mb-6 max-w-xl">
+            Nothing이 내부 기판을 보여주듯, pikipixi 로고는 투명한 표면 위에서 빛난다.
+            유리, 투명 필름, 빛을 통과시키는 모든 곳이 로고의 자연스러운 배경.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* On glass */}
+            <div className="rounded-2xl p-8 flex flex-col items-center justify-center min-h-[160px] bg-gradient-to-br from-teal/5 via-white to-coral/5 border border-gray-100">
+              <span className="text-2xl font-semibold tracking-tight text-charcoal/80 font-[family-name:var(--font-outfit)]">
+                pikipixi
+              </span>
+              <p className="text-[10px] text-slate mt-3">투명 유리 위 — 제형이 보인다</p>
+            </div>
+            {/* On frost */}
+            <div className="rounded-2xl p-8 flex flex-col items-center justify-center min-h-[160px] bg-gradient-to-b from-white to-morning/80 border border-coral/10">
+              <span className="text-2xl font-semibold tracking-tight text-charcoal font-[family-name:var(--font-outfit)]">
+                pikipixi
+              </span>
+              <p className="text-[10px] text-slate mt-3">프로스트 UV 코팅 위</p>
+            </div>
+            {/* On iridescent */}
+            <div className="rounded-2xl p-8 flex flex-col items-center justify-center min-h-[160px] bg-gradient-to-br from-coral/15 via-teal/10 to-iris/15 border border-iris/10">
+              <span className="text-2xl font-semibold tracking-tight text-charcoal font-[family-name:var(--font-outfit)]">
+                pikipixi
+              </span>
+              <p className="text-[10px] text-slate mt-3">이리데선트 포일 위</p>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+
+      {/* SpectraMap Symbol */}
+      <SectionReveal delay={0.09}>
+        <div className="mb-16">
+          <h2 className="text-lg font-bold text-charcoal mb-4">SpectraMap 심볼</h2>
+          <p className="text-xs text-slate mb-6 max-w-xl">
+            분광 파형이 두 점을 잇는 아치(Bridge) 형태. 제품마다 고유 패턴 생성.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Coral variant */}
+            <div className="bg-white border border-coral/15 rounded-2xl p-8 text-center">
+              <div className="flex justify-center mb-4">
+                <SpectraMap width={200} height={60} color="#E8967A" />
+              </div>
+              <p className="text-xs font-bold text-coral-dark">코랄 배리언트</p>
+              <p className="text-[10px] text-slate">에센스 라인, 감성 커뮤니케이션</p>
+            </div>
+            {/* Teal variant */}
+            <div className="bg-white border border-teal/15 rounded-2xl p-8 text-center">
+              <div className="flex justify-center mb-4">
+                <SpectraMap width={200} height={60} color="#3B9C94" />
+              </div>
+              <p className="text-xs font-bold text-teal-dark">틸 배리언트</p>
+              <p className="text-[10px] text-slate">미스트 라인, 과학 커뮤니케이션</p>
+            </div>
+          </div>
+          <div className="mt-4 bg-charcoal rounded-2xl p-6 flex flex-wrap gap-8 justify-center">
+            <div className="text-center">
+              <SpectraMap width={160} height={40} color="#E8967A" />
+              <p className="text-[9px] text-white/30 mt-1">Coral on dark</p>
+            </div>
+            <div className="text-center">
+              <SpectraMap width={160} height={40} color="#3B9C94" />
+              <p className="text-[9px] text-white/30 mt-1">Teal on dark</p>
+            </div>
+            <div className="text-center">
+              <SpectraMap width={160} height={40} color="#5B4A8A" />
+              <p className="text-[9px] text-white/30 mt-1">Iris (science)</p>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+
       {/* 4-Tier System */}
       <SectionReveal delay={0.1}>
         <div className="mb-16">
@@ -67,7 +143,7 @@ export default function LogoPage() {
                 tier: "Tier 1: 풀 락업",
                 desc: "심볼 + pikipixi + Re:Link",
                 usage: "패키징 정면, 상세페이지 히어로, 대형 배너",
-                min: "인쇄 40mm · 디지털 200px",
+                min: "인쇄 40mm / 디지털 200px",
                 preview: (
                   <div className="flex items-center gap-3">
                     <div className="opacity-40">
@@ -86,7 +162,7 @@ export default function LogoPage() {
                 tier: "Tier 2: 심플 락업",
                 desc: "심볼 + pikipixi",
                 usage: "SNS 프로필 헤더, 패키징 측면, 이메일 시그니처",
-                min: "인쇄 25mm · 디지털 120px",
+                min: "인쇄 25mm / 디지털 120px",
                 preview: (
                   <div className="flex items-center gap-2">
                     <div className="opacity-40">
@@ -102,7 +178,7 @@ export default function LogoPage() {
                 tier: "Tier 3: 심볼 단독",
                 desc: "심볼만",
                 usage: "앱 아이콘, 인스타 프로필, 왁스 씰, 미니어처",
-                min: "인쇄 15mm · 디지털 48px",
+                min: "인쇄 15mm / 디지털 48px",
                 preview: (
                   <div className="w-12 h-12 rounded-xl bg-teal/10 flex items-center justify-center">
                     <SpectraMap width={28} height={28} color="#3B9C94" />
@@ -125,7 +201,7 @@ export default function LogoPage() {
             ].map((item) => (
               <div
                 key={item.tier}
-                className="bg-gray-50 rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-6"
+                className="bg-morning/30 rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-6 border border-coral/5"
               >
                 <div className="md:w-48 shrink-0 flex items-center justify-center">
                   {item.preview}
@@ -147,14 +223,13 @@ export default function LogoPage() {
         <div className="mb-16">
           <h2 className="text-lg font-bold text-charcoal mb-4">클리어 스페이스</h2>
           <p className="text-xs text-slate mb-6">
-            "pikipixi"의 'p' x-height를 기준 단위(X). 로고 사면에 최소 X/2 확보.
+            {"\u201C"}pikipixi{"\u201D"}의 {"\u2018"}p{"\u2019"} x-height를 기준 단위(X). 로고 사면에 최소 X/2 확보.
           </p>
-          <div className="bg-gray-50 rounded-2xl p-10 flex items-center justify-center">
+          <div className="bg-morning/30 rounded-2xl p-10 flex items-center justify-center">
             <div className="border-2 border-dashed border-teal/30 p-8 rounded-xl relative">
               <span className="text-2xl font-semibold tracking-tight text-charcoal font-[family-name:var(--font-outfit)]">
                 pikipixi
               </span>
-              {/* Guide labels */}
               <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-teal font-mono">
                 X/2
               </span>
@@ -186,7 +261,7 @@ export default function LogoPage() {
                 <div className="flex justify-center mb-2">
                   <SpectraMap width={120} height={40} color="#3B9C94" />
                 </div>
-                <p className="text-[10px] text-slate">분광 파형 → 아치(Bridge) 형태</p>
+                <p className="text-[10px] text-slate">분광 파형 &rarr; 아치(Bridge) 형태</p>
               </div>
               <div className="bg-white/80 rounded-xl p-4 flex-1 text-center">
                 <div className="flex justify-center mb-2">
@@ -217,9 +292,10 @@ export default function LogoPage() {
               "서체 대체 금지 (유사 폰트 불가)",
               "심볼-워드마크 간 비율/간격 변경 금지",
               "복잡한 사진 위 직접 배치 금지",
+              "불투명한 색상 배경 위 심볼 단독 사용 금지 — 투명 배경이 기본",
             ].map((rule) => (
               <div key={rule} className="flex items-start gap-3 bg-coral/5 rounded-xl px-4 py-3">
-                <span className="text-coral font-bold text-sm shrink-0">✕</span>
+                <span className="text-coral font-bold text-sm shrink-0">X</span>
                 <span className="text-xs text-charcoal">{rule}</span>
               </div>
             ))}
@@ -231,9 +307,10 @@ export default function LogoPage() {
               "충분한 클리어 스페이스 확보",
               "단색 배경 위 사용 권장",
               "최소 크기 가이드라인 준수",
+              "투명 배경(유리, 아크릴, 필름)에서 사용 적극 권장",
             ].map((rule) => (
               <div key={rule} className="flex items-start gap-3 bg-teal/5 rounded-xl px-4 py-3">
-                <span className="text-teal font-bold text-sm shrink-0">✓</span>
+                <span className="text-teal font-bold text-sm shrink-0">O</span>
                 <span className="text-xs text-charcoal">{rule}</span>
               </div>
             ))}

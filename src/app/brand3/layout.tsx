@@ -14,23 +14,39 @@ export default function BrandLayout({
   return (
     <div className="pt-16">
       {/* Thin gold top border — luxury accent */}
-      <div className="h-[2px] bg-gradient-to-r from-transparent via-[#D4A843] to-transparent" />
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex gap-8">
-          <aside className="hidden lg:block w-56 shrink-0">
-            <div className="sticky top-24 py-8">
-              <BrandSidebar
-                basePath="/brand3"
-                label="C: Soft Matter Alchemy"
-                accentColor="#D4A843"
-                activeBg="#FAF5EF"
-              />
+      <div className="h-[3px] bg-gradient-to-r from-[#1B2838] via-[#D4A843] to-[#1B2838]" />
+      <div className="flex">
+        {/* Dark luxury sidebar */}
+        <aside className="hidden lg:block w-60 shrink-0" style={{ backgroundColor: "#1B2838" }}>
+          <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto py-8 px-4">
+            {/* Gold decorative line */}
+            <div className="h-px bg-gradient-to-r from-transparent via-[#D4A843]/40 to-transparent mb-6" />
+            <BrandSidebar
+              basePath="/brand3"
+              label="C: Soft Matter Alchemy"
+              accentColor="#D4A843"
+              activeBg="rgba(212, 168, 67, 0.12)"
+              activeText="#FFFFFF"
+              inactiveText="rgba(255, 255, 255, 0.4)"
+              sublabelColor="rgba(255, 255, 255, 0.2)"
+            />
+            {/* Bottom alchemical mark */}
+            <div className="mt-8 pt-6 border-t border-white/5">
+              <p className="text-[9px] tracking-[0.25em] uppercase text-[#D4A843]/30 text-center font-[family-name:var(--font-cormorant)]">
+                Soft Matter Alchemy
+              </p>
+              <p className="text-[8px] text-white/10 text-center mt-1">
+                Science 40 : Sensory 60
+              </p>
             </div>
-          </aside>
-          <main className="flex-1 min-w-0 py-8">
+          </div>
+        </aside>
+        {/* Main content — Ivory Cream background */}
+        <main className="flex-1 min-w-0">
+          <div className="max-w-5xl mx-auto px-6 md:px-10 py-8">
             {children}
-          </main>
-        </div>
+          </div>
+        </main>
       </div>
     </div>
   );

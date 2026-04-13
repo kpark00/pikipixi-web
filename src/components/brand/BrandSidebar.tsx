@@ -10,6 +10,9 @@ interface BrandSidebarProps {
   label?: string;
   accentColor?: string;
   activeBg?: string;
+  activeText?: string;
+  inactiveText?: string;
+  sublabelColor?: string;
 }
 
 export function BrandSidebar({
@@ -17,6 +20,9 @@ export function BrandSidebar({
   label = "Brand Guide",
   accentColor = "#3B9C94",
   activeBg = "#FEF3E2",
+  activeText = "#374151",
+  inactiveText = "#6B7280",
+  sublabelColor,
 }: BrandSidebarProps) {
   const pathname = usePathname();
 
@@ -37,7 +43,7 @@ export function BrandSidebar({
             href={href}
             className="relative block px-3 py-2 rounded-lg text-sm transition-colors"
             style={{
-              color: active ? "#374151" : "#6B7280",
+              color: active ? activeText : inactiveText,
               backgroundColor: active ? activeBg : "transparent",
               fontWeight: active ? 600 : 400,
             }}
@@ -51,7 +57,7 @@ export function BrandSidebar({
               />
             )}
             <span className="mr-2">{item.nameKo}</span>
-            <span className="text-xs text-slate/60">{item.name}</span>
+            <span className="text-xs" style={{ color: sublabelColor || undefined, opacity: sublabelColor ? 1 : 0.6 }}>{item.name}</span>
           </Link>
         );
       })}

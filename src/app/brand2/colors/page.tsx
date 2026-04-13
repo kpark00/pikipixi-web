@@ -27,20 +27,61 @@ export default function ColorsPage() {
           <p className="text-xs tracking-[0.3em] uppercase text-charcoal/40 mb-4">
             60-30-10 Rule
           </p>
-          <div className="flex h-16 rounded-2xl overflow-hidden">
-            <div className="flex-[6] bg-white border border-gray-200 flex items-center justify-center">
-              <span className="text-xs font-medium text-charcoal/40">60% White</span>
+          <div className="flex h-20 rounded-2xl overflow-hidden shadow-sm">
+            <div className="flex-[6] bg-white border border-gray-200 flex flex-col items-center justify-center">
+              <span className="text-sm font-bold text-charcoal/30">60%</span>
+              <span className="text-[10px] text-charcoal/20">Pure White</span>
             </div>
-            <div className="flex-[3] bg-coral flex items-center justify-center">
-              <span className="text-xs font-medium text-white">30% Coral</span>
+            <div className="flex-[3] bg-gradient-to-b from-coral to-coral-dark flex flex-col items-center justify-center">
+              <span className="text-sm font-bold text-white">30%</span>
+              <span className="text-[10px] text-white/70">Soft Coral</span>
             </div>
-            <div className="flex-[1] bg-teal flex items-center justify-center">
-              <span className="text-[10px] font-medium text-white">10%</span>
+            <div className="flex-[1] bg-gradient-to-b from-teal to-teal-dark flex flex-col items-center justify-center">
+              <span className="text-[10px] font-bold text-white">10%</span>
             </div>
           </div>
-          <p className="text-xs text-slate mt-2">
-            도미넌트(배경/여백) · 프라이머리(브랜드 퍼스낼리티) · 악센트(CTA/하이라이트)
+          <div className="flex justify-between mt-2 text-[10px] text-slate">
+            <span>도미넌트 (배경, 여백) — 아침 빛이 가득한 연구실</span>
+            <span>프라이머리 (따뜻함)</span>
+            <span>악센트</span>
+          </div>
+        </div>
+      </SectionReveal>
+
+      {/* Phase Transition Gradient */}
+      <SectionReveal delay={0.07}>
+        <div className="mb-12">
+          <h2 className="text-lg font-bold text-charcoal mb-4">상전이 그라디언트</h2>
+          <p className="text-xs text-slate mb-4 max-w-xl">
+            코랄(따뜻한 감성)에서 틸(차가운 과학)로의 전이.
+            {"\u201C"}Bridge{"\u201D"} 컨셉의 시각적 번역이자, 에센스(액체)에서 미스트(기체)로의 상전이 표현.
           </p>
+          <div className="space-y-3">
+            {/* Main gradient */}
+            <div>
+              <div className="h-12 rounded-xl bg-gradient-to-r from-coral via-coral-light to-teal shadow-inner" />
+              <div className="flex justify-between mt-1 text-[10px] font-mono text-slate">
+                <span>Coral #E8967A</span>
+                <span className="text-charcoal/30">Sensory ---- Science</span>
+                <span>Teal #3B9C94</span>
+              </div>
+            </div>
+            {/* Variations */}
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <div className="h-8 rounded-lg bg-gradient-to-r from-coral to-teal" />
+                <p className="text-[10px] text-slate mt-1">Direct transition</p>
+              </div>
+              <div>
+                <div className="h-8 rounded-lg bg-gradient-to-r from-coral via-morning to-teal" />
+                <p className="text-[10px] text-slate mt-1">Via Morning Light</p>
+              </div>
+              <div>
+                <div className="h-8 rounded-lg bg-gradient-to-r from-coral-light via-white to-teal-light" />
+                <p className="text-[10px] text-slate mt-1">Soft variant</p>
+              </div>
+            </div>
+          </div>
         </div>
       </SectionReveal>
 
@@ -86,6 +127,63 @@ export default function ColorsPage() {
         </div>
       </SectionReveal>
 
+      {/* Opacity Usage */}
+      <SectionReveal delay={0.12}>
+        <div className="mb-12">
+          <h2 className="text-lg font-bold text-charcoal mb-4">투명도 활용</h2>
+          <p className="text-xs text-slate mb-6 max-w-xl">
+            투명성은 pikipixi의 핵심 철학. 컬러도 투명도를 통해 빛을 통과시킨다.
+            배경, 카드, 칩 등에 다양한 투명도로 깊이를 만든다.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Coral Opacity Scale */}
+            <div>
+              <p className="text-xs font-bold text-charcoal mb-3">Soft Coral 투명도 스케일</p>
+              <div className="space-y-1.5">
+                {[
+                  { opacity: "100%", cls: "bg-coral", text: "text-white" },
+                  { opacity: "60%", cls: "bg-coral/60", text: "text-white" },
+                  { opacity: "30%", cls: "bg-coral/30", text: "text-charcoal" },
+                  { opacity: "20%", cls: "bg-coral/20", text: "text-charcoal" },
+                  { opacity: "10%", cls: "bg-coral/10", text: "text-charcoal" },
+                  { opacity: "5%", cls: "bg-coral/5", text: "text-charcoal" },
+                ].map((item) => (
+                  <div
+                    key={item.opacity}
+                    className={`${item.cls} ${item.text} rounded-lg px-4 py-2 flex justify-between items-center`}
+                  >
+                    <span className="text-xs font-medium">{item.opacity}</span>
+                    <span className="text-[10px] font-mono opacity-60">coral/{item.opacity.replace("%", "")}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* Teal Opacity Scale */}
+            <div>
+              <p className="text-xs font-bold text-charcoal mb-3">Prism Teal 투명도 스케일</p>
+              <div className="space-y-1.5">
+                {[
+                  { opacity: "100%", cls: "bg-teal", text: "text-white" },
+                  { opacity: "60%", cls: "bg-teal/60", text: "text-white" },
+                  { opacity: "30%", cls: "bg-teal/30", text: "text-charcoal" },
+                  { opacity: "20%", cls: "bg-teal/20", text: "text-charcoal" },
+                  { opacity: "10%", cls: "bg-teal/10", text: "text-charcoal" },
+                  { opacity: "5%", cls: "bg-teal/5", text: "text-charcoal" },
+                ].map((item) => (
+                  <div
+                    key={item.opacity}
+                    className={`${item.cls} ${item.text} rounded-lg px-4 py-2 flex justify-between items-center`}
+                  >
+                    <span className="text-xs font-medium">{item.opacity}</span>
+                    <span className="text-[10px] font-mono opacity-60">teal/{item.opacity.replace("%", "")}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+
       {/* Support Colors */}
       <SectionReveal delay={0.15}>
         <div className="mb-12">
@@ -108,7 +206,7 @@ export default function ColorsPage() {
               hex="#FEF3E2"
               lab="L:96 a:3 b:8"
               oklch="oklch(0.97 0.03 80)"
-              role="배경 그라디언트, 하이라이트"
+              role="배경 그라디언트, 연구실의 아침 빛"
               ratio=""
             />
             <ColorSwatch
@@ -217,21 +315,21 @@ export default function ColorsPage() {
 
       {/* 2026 Trend Alignment */}
       <SectionReveal delay={0.3}>
-        <div className="bg-gray-50 rounded-2xl p-6">
+        <div className="bg-morning/60 rounded-2xl p-6">
           <h2 className="text-lg font-bold text-charcoal mb-4">2026 트렌드 컬러 정합</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="flex gap-4 items-start">
+            <div className="flex gap-4 items-start bg-white/70 rounded-xl p-4">
               <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 shrink-0" />
               <div>
                 <p className="text-sm font-medium text-charcoal">Pantone Cloud Dancer (11-4201)</p>
-                <p className="text-xs text-slate">Pure White (60%)가 "차가움 없는 명료함"을 구현</p>
+                <p className="text-xs text-slate">Pure White (60%)가 {"\u201C"}차가움 없는 명료함{"\u201D"}을 구현</p>
               </div>
             </div>
-            <div className="flex gap-4 items-start">
+            <div className="flex gap-4 items-start bg-white/70 rounded-xl p-4">
               <div className="w-12 h-12 rounded-xl bg-teal shrink-0" />
               <div>
                 <p className="text-sm font-medium text-charcoal">WGSN Transformative Teal</p>
-                <p className="text-xs text-slate">Prism Teal (10%)로 "변화와 회복력"을 직접 반영</p>
+                <p className="text-xs text-slate">Prism Teal (10%)로 {"\u201C"}변화와 회복력{"\u201D"}을 직접 반영</p>
               </div>
             </div>
           </div>

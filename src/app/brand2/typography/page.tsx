@@ -22,7 +22,7 @@ export default function TypographyPage() {
           <h2 className="text-lg font-bold text-charcoal mb-6">서체 스택</h2>
           <div className="space-y-6">
             {/* Pretendard */}
-            <div className="bg-gray-50 rounded-2xl p-6">
+            <div className="bg-morning/50 rounded-2xl p-6 border border-coral/5">
               <div className="flex items-baseline justify-between mb-4">
                 <div>
                   <p className="text-sm font-bold text-charcoal">Pretendard Variable</p>
@@ -51,7 +51,7 @@ export default function TypographyPage() {
             </div>
 
             {/* Outfit */}
-            <div className="bg-gray-50 rounded-2xl p-6">
+            <div className="bg-coral/5 rounded-2xl p-6 border border-coral/10">
               <div className="flex items-baseline justify-between mb-4">
                 <div>
                   <p className="text-sm font-bold text-charcoal">Outfit</p>
@@ -61,11 +61,12 @@ export default function TypographyPage() {
                   Display
                 </span>
               </div>
-              <p className="text-5xl font-bold text-charcoal leading-tight mb-2 font-[family-name:var(--font-outfit)] tracking-tight">
+              {/* Prominent brand name */}
+              <p className="text-7xl md:text-8xl font-bold text-charcoal leading-none mb-4 font-[family-name:var(--font-outfit)] tracking-tight">
                 pikipixi
               </p>
               <p className="text-2xl text-charcoal/70 font-[family-name:var(--font-outfit)] tracking-wide mb-4">
-                Re:Link Essence · Re:Link Mist
+                Re:Link Essence{" "}&middot;{" "}Re:Link Mist
               </p>
               <div className="flex flex-wrap gap-6 font-[family-name:var(--font-outfit)]">
                 <span className="text-sm font-light text-charcoal">Light 300</span>
@@ -77,7 +78,7 @@ export default function TypographyPage() {
             </div>
 
             {/* Cormorant Garamond */}
-            <div className="bg-gray-50 rounded-2xl p-6">
+            <div className="bg-iris/5 rounded-2xl p-6 border border-iris/10">
               <div className="flex items-baseline justify-between mb-4">
                 <div>
                   <p className="text-sm font-bold text-charcoal">Cormorant Garamond</p>
@@ -104,6 +105,51 @@ export default function TypographyPage() {
         </div>
       </SectionReveal>
 
+      {/* Transparent Communication Specimen */}
+      <SectionReveal delay={0.08}>
+        <div className="mb-16">
+          <h2 className="text-lg font-bold text-charcoal mb-2">투명한 커뮤니케이션</h2>
+          <p className="text-xs text-slate mb-6">
+            한글 헤드라인이 감성을 전달하고, 영문 데이터가 신뢰를 뒷받침하는 페어링.
+          </p>
+          <div className="space-y-4">
+            <div className="bg-white border border-gray-100 rounded-2xl p-6">
+              <p className="text-2xl font-bold text-charcoal leading-tight mb-1">
+                끊어진 결합을 다시 잇는다
+              </p>
+              <p className="text-lg text-teal font-[family-name:var(--font-outfit)] tracking-wide">
+                64% less protein loss &middot; pH 5.5 activation
+              </p>
+              <p className="text-xs text-iris/60 font-[family-name:var(--font-cormorant)] italic mt-2">
+                Kang et al. 2025, Advanced Healthcare Materials
+              </p>
+            </div>
+            <div className="bg-white border border-gray-100 rounded-2xl p-6">
+              <p className="text-2xl font-bold text-charcoal leading-tight mb-1">
+                성분이 도달해야 할 곳에 도달한다
+              </p>
+              <p className="text-lg text-teal font-[family-name:var(--font-outfit)] tracking-wide">
+                200-250nm Plussome &middot; medulla penetration confirmed
+              </p>
+              <p className="text-xs text-iris/60 font-[family-name:var(--font-cormorant)] italic mt-2">
+                Bui et al. 2025, IJCS
+              </p>
+            </div>
+            <div className="bg-white border border-gray-100 rounded-2xl p-6">
+              <p className="text-2xl font-bold text-charcoal leading-tight mb-1">
+                0.001%는 0.001%라고 말한다
+              </p>
+              <p className="text-lg text-coral font-[family-name:var(--font-outfit)] tracking-wide">
+                Marketing-level ingredients, honestly labeled
+              </p>
+              <p className="text-xs text-slate/60 font-[family-name:var(--font-cormorant)] italic mt-2">
+                pikipixi Transparency Manifesto
+              </p>
+            </div>
+          </div>
+        </div>
+      </SectionReveal>
+
       {/* Type Scale */}
       <SectionReveal delay={0.1}>
         <div className="mb-16">
@@ -111,7 +157,7 @@ export default function TypographyPage() {
           <p className="text-xs text-slate mb-6">
             한국어 헤드라인은 영문 대비 한 단계 작게. word-break: keep-all 필수.
           </p>
-          <div className="space-y-4 border-l-2 border-gray-200 pl-6">
+          <div className="space-y-4 border-l-2 border-coral/20 pl-6">
             {[
               { label: "H1 (한글)", size: "text-3xl md:text-5xl", weight: "font-bold", example: "숨기지 않고 보여주는 과학", note: "30px / 48px" },
               { label: "H2 (한글)", size: "text-2xl md:text-3xl", weight: "font-bold", example: "끊어진 결합을 다시 잇는다", note: "24px / 30px" },
@@ -171,7 +217,7 @@ export default function TypographyPage() {
 
             {/* Rules */}
             <div className="space-y-4">
-              <div className="bg-teal/5 rounded-xl p-4">
+              <div className="bg-teal/5 rounded-xl p-4 border border-teal/10">
                 <p className="text-xs font-bold text-teal mb-1">Korean Typography Rules</p>
                 <ul className="text-xs text-slate space-y-1">
                   <li>word-break: keep-all (단어 단위 줄바꿈)</li>
@@ -180,7 +226,7 @@ export default function TypographyPage() {
                   <li>영문 브랜드명: tracking +0.05em ~ +0.15em</li>
                 </ul>
               </div>
-              <div className="bg-coral/5 rounded-xl p-4">
+              <div className="bg-coral/5 rounded-xl p-4 border border-coral/10">
                 <p className="text-xs font-bold text-coral-dark mb-1">Prohibited</p>
                 <ul className="text-xs text-slate space-y-1">
                   <li className="line-through">Noto Sans KR — 사용 금지</li>
@@ -195,20 +241,24 @@ export default function TypographyPage() {
 
       {/* Mixed Script Example */}
       <SectionReveal delay={0.2}>
-        <div className="bg-charcoal rounded-2xl p-6 text-white">
-          <p className="text-xs tracking-[0.3em] uppercase text-teal mb-4">
-            Mixed Script Example
-          </p>
-          <p className="text-2xl font-bold leading-tight mb-2">
-            논문 검증된 <span className="font-[family-name:var(--font-outfit)]">Corelink-S</span>가
-            pH 5.5에서 활성화
-          </p>
-          <p className="text-sm text-white/50 font-[family-name:var(--font-cormorant)] italic">
-            Kang et al. 2025, Advanced Healthcare Materials — p&lt;0.0001
-          </p>
-          <p className="text-[10px] text-white/30 mt-4 font-mono">
-            한글(Pretendard Bold) + 영문 기술명(Outfit Medium) + 논문 인용(Cormorant Italic)
-          </p>
+        <div className="bg-gradient-to-br from-charcoal via-charcoal to-charcoal-light rounded-2xl p-6 text-white relative overflow-hidden">
+          {/* Subtle warm glow */}
+          <div className="absolute bottom-0 right-0 w-48 h-48 bg-coral/8 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative z-10">
+            <p className="text-xs tracking-[0.3em] uppercase text-teal mb-4">
+              Mixed Script Example
+            </p>
+            <p className="text-2xl font-bold leading-tight mb-2">
+              논문 검증된 <span className="font-[family-name:var(--font-outfit)]">Corelink-S</span>가
+              pH 5.5에서 활성화
+            </p>
+            <p className="text-sm text-white/50 font-[family-name:var(--font-cormorant)] italic">
+              Kang et al. 2025, Advanced Healthcare Materials — p&lt;0.0001
+            </p>
+            <p className="text-[10px] text-white/30 mt-4 font-mono">
+              한글(Pretendard Bold) + 영문 기술명(Outfit Medium) + 논문 인용(Cormorant Italic)
+            </p>
+          </div>
         </div>
       </SectionReveal>
     </>

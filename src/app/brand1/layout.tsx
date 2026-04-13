@@ -12,7 +12,10 @@ export default function BrandLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="pt-16">
+    <div className="pt-16" style={{ backgroundColor: "#F5F0E8" }}>
+      {/* Subtle top border — Deep Iris academic accent */}
+      <div className="h-[3px]" style={{ backgroundColor: "#5B4A8A" }} />
+
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex gap-8">
           <aside className="hidden lg:block w-56 shrink-0">
@@ -21,7 +24,7 @@ export default function BrandLayout({
                 basePath="/brand1"
                 label="A: Scholar's Atelier"
                 accentColor="#5B4A8A"
-                activeBg="#F5F0E8"
+                activeBg="rgba(91,74,138,0.08)"
               />
             </div>
           </aside>
