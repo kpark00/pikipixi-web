@@ -1,7 +1,7 @@
 import { SectionReveal } from "@/components/SectionReveal";
 import { SpectraMap } from "@/components/SpectraMap";
 import Link from "next/link";
-import { brandGuideNav } from "@/lib/constants";
+import { brandGuideSections } from "@/lib/constants";
 
 export default function BrandGuidePage() {
   return (
@@ -138,10 +138,10 @@ export default function BrandGuidePage() {
             Guide Sections
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {brandGuideNav.slice(1).map((item) => (
+            {brandGuideSections.slice(1).map((item) => (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.path}
+                href={`/brand${item.path}`}
                 className="group bg-white border border-gray-200 rounded-2xl p-5 hover:border-teal/30 hover:bg-teal/[0.02] transition-all"
               >
                 <p className="text-sm font-semibold text-charcoal group-hover:text-teal transition-colors mb-1">

@@ -3,33 +3,50 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { brandGuideNav } from "@/lib/constants";
+import { brandGuideSections } from "@/lib/constants";
 
-export function BrandSidebar() {
+interface BrandSidebarProps {
+  basePath: string;
+  label?: string;
+  accentColor?: string;
+  activeBg?: string;
+}
+
+export function BrandSidebar({
+  basePath,
+  label = "Brand Guide",
+  accentColor = "#3B9C94",
+  activeBg = "#FEF3E2",
+}: BrandSidebarProps) {
   const pathname = usePathname();
 
   return (
     <nav className="space-y-1">
-      <p className="text-[10px] tracking-[0.3em] uppercase text-teal mb-4 font-medium">
-        Brand Guide
+      <p
+        className="text-[10px] tracking-[0.3em] uppercase mb-4 font-medium"
+        style={{ color: accentColor }}
+      >
+        {label}
       </p>
-      {brandGuideNav.map((item) => {
-        const active = pathname === item.href;
+      {brandGuideSections.map((item) => {
+        const href = `${basePath}${item.path}`;
+        const active = pathname === href;
         return (
           <Link
-            key={item.href}
-            href={item.href}
+            key={href}
+            href={href}
             className="relative block px-3 py-2 rounded-lg text-sm transition-colors"
             style={{
               color: active ? "#374151" : "#6B7280",
-              backgroundColor: active ? "#FEF3E2" : "transparent",
+              backgroundColor: active ? activeBg : "transparent",
               fontWeight: active ? 600 : 400,
             }}
           >
             {active && (
               <motion.div
-                layoutId="brand-sidebar-indicator"
-                className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-4 bg-teal rounded-full"
+                layoutId={`sidebar-${basePath}`}
+                className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-4 rounded-full"
+                style={{ backgroundColor: accentColor }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
               />
             )}
